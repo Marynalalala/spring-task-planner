@@ -1,0 +1,167 @@
+/* ===== КОЛЬОРИ (змінюй тут) ===== */
+:root {
+    --bg: #f1f4ec;          /* фон сторінки */
+    --card: #fffdf8;        /* фон карток і таблиці */
+    --main: #2f6f5e;        /* основний зелений */
+    --main-dark: #234f43;   /* темніший зелений */
+    --accent: #8b5e3c;      /* коричневий акцент */
+    --text: #2b2b2b;        /* колір тексту */
+    --muted: #7a7a70;       /* приглушений текст */
+    --line: #dfe5d6;        /* лінії таблиці */
+    --danger: #b5483a;      /* кнопка видалення */
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* ===== ШАПКА ===== */
+.header {
+    background: linear-gradient(90deg, var(--main-dark), var(--main));
+    color: #fff;
+    padding: 22px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.header h1 { margin: 0; font-size: 28px; letter-spacing: 0.5px; }
+.header p { margin: 4px 0 0; color: #cfe3da; font-size: 14px; }
+
+/* ===== ОСНОВНИЙ БЛОК ===== */
+.container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 10px rgba(60, 70, 40, 0.1);
+    margin-bottom: 24px;
+}
+.card h2, .card h3 { color: var(--main-dark); margin-top: 0; }
+
+/* ===== МЕНЮ ===== */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.toolbar .label { color: var(--muted); margin-left: 8px; }
+
+a { color: var(--main); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.chip {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #e3ece4;
+    color: var(--main-dark);
+    font-size: 14px;
+}
+.chip:hover { background: #d2e2d6; text-decoration: none; }
+.chip.active { background: var(--main); color: #fff; }
+
+/* ===== КНОПКИ ===== */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--main);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn:hover { background: var(--main-dark); text-decoration: none; }
+.btn-accent { background: var(--accent); }
+.btn-accent:hover { background: #6f4a2f; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #8f362b; }
+.btn-small { padding: 5px 10px; font-size: 13px; }
+.btn-link { background: transparent; color: var(--muted); }
+.btn-link:hover { background: #e8ece0; color: var(--text); }
+
+/* ===== ТАБЛИЦЯ ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(60, 70, 40, 0.1);
+}
+th {
+    background: var(--main);
+    color: #fff;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 600;
+}
+td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f6f8f0; }
+
+td.done-title { text-decoration: line-through; color: var(--muted); }
+form.inline { display: inline; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ===== ЗНАЧКИ ===== */
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.prio-high   { background: #f6d9d3; color: #9b3a2c; }
+.prio-medium { background: #f5e8c8; color: #8a6414; }
+.prio-low    { background: #d9ecdc; color: #2c6a3d; }
+.status-done   { background: #d9ecdc; color: #2c6a3d; }
+.status-active { background: #e7e1d4; color: var(--accent); }
+
+/* ===== ФОРМА ===== */
+.form-row { margin-bottom: 18px; }
+.form-row label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--main-dark); }
+input[type="text"], input[type="date"], select {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 12px;
+    border: 1px solid #c9d3bf;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    font-family: inherit;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--main);
+    box-shadow: 0 0 0 3px rgba(47, 111, 94, 0.18);
+}
+.error {
+    background: #f9e0dc;
+    color: #8f362b;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+/* ===== СТОРІНКА БІНІВ ===== */
+.stamp {
+    display: inline-block;
+    font-family: Consolas, monospace;
+    background: #e3ece4;
+    padding: 3px 10px;
+    border-radius: 6px;
+    color: var(--main-dark);
+    font-weight: 600;
+}
+.note { color: var(--muted); font-size: 14px; }
+ul.log { padding-left: 20px; }
+ul.log li { padding: 3px 0; }

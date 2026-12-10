@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Демо бінів</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="header">
+    <h1>Демонстрація singleton і prototype</h1>
+    <p>Як Spring створює й зберігає біни</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Prototype (OperationStamp): щоразу новий об'єкт</h3>
+        <p>Екземпляр 1: <span class="stamp" th:text="${prototype1}"></span></p>
+        <p>Екземпляр 2: <span class="stamp" th:text="${prototype2}"></span></p>
+        <p class="note">Ідентифікатори різні, бо це prototype. Оновіть сторінку, і вони знову зміняться.</p>
+    </div>
+
+    <div class="card">
+        <h3>Singleton (AuditLogger і TaskService): один об'єкт</h3>
+        <p>Hash AuditLogger: <span class="stamp" th:text="${loggerHash}"></span></p>
+        <p>Hash TaskService: <span class="stamp" th:text="${serviceHash}"></span></p>
+        <p class="note">Оновіть сторінку: ці числа не змінюються, бо об'єкт один на весь застосунок.</p>
+    </div>
+
+    <div class="card">
+        <h3>Журнал дій (AuditLogger)</h3>
+        <ul class="log">
+            <li th:each="e : ${entries}" th:text="${e}"></li>
+        </ul>
+    </div>
+
+    <a class="btn" href="/">← До списку задач</a>
+</div>
+</body>
+</html>

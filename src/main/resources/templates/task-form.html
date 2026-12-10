@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Задача</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="header">
+    <h1>Планувальник задач</h1>
+    <p>Додавання та редагування задачі</p>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Задача</h2>
+
+        <div class="error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{${action}}" method="post">
+            <div class="form-row">
+                <label for="title">Назва</label>
+                <input id="title" type="text" name="title" th:value="${task.title}">
+            </div>
+            <div class="form-row">
+                <label for="dueDate">Дата</label>
+                <input id="dueDate" type="date" name="dueDate" th:value="${task.dueDate}">
+            </div>
+            <div class="form-row">
+                <label for="priority">Пріоритет</label>
+                <select id="priority" name="priority">
+                    <option th:each="p : ${priorities}" th:value="${p}" th:text="${p.label}"
+                            th:selected="${p == task.priority}"></option>
+                </select>
+            </div>
+            <button class="btn" type="submit">Зберегти</button>
+            <a class="btn btn-link" href="/">Скасувати</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

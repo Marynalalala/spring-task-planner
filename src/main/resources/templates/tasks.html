@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Планувальник задач</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="header">
+    <h1>Планувальник задач</h1>
+    <p>Створюй, впорядковуй та виконуй свої справи</p>
+</div>
+
+<div class="container">
+
+    <div class="toolbar">
+        <a class="btn" href="/tasks/new">+ Нова задача</a>
+        <span class="label">Сортування:</span>
+        <a class="chip" th:classappend="${sort == null} ? 'active'" href="/">за замовчуванням</a>
+        <a class="chip" th:classappend="${sort == 'priority'} ? 'active'" href="/?sort=priority">за пріоритетом</a>
+        <a class="chip" th:classappend="${sort == 'date'} ? 'active'" href="/?sort=date">за датою</a>
+        <a class="btn btn-accent btn-small" href="/beans">Демо бінів</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Назва</th>
+            <th>Дата</th>
+            <th>Пріоритет</th>
+            <th>Статус</th>
+            <th>Дії</th>
+        </tr>
+        <tr th:each="t, stat : ${tasks}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${t.title}" th:classappend="${t.done} ? 'done-title'"></td>
+            <td th:text="${t.dueDate != null} ? ${t.dueDate.format(formatter)} : '-'"></td>
+            <td>
+                <span class="badge" th:text="${t.priority.label}"
+                      th:classappend="${'prio-' + t.priority.name().toLowerCase()}"></span>
+            </td>
+            <td>
+                <span class="badge" th:text="${t.done} ? 'Виконана' : 'В роботі'"
+                      th:classappend="${t.done} ? 'status-done' : 'status-active'"></span>
+            </td>
+            <td>
+                <div class="actions">
+                    <a class="btn btn-small btn-link" th:href="@{/tasks/{id}/edit(id=${t.id})}">Редагувати</a>
+                    <form class="inline" th:action="@{/tasks/{id}/done(id=${t.id})}" method="post" th:unless="${t.done}">
+                        <button class="btn btn-small" type="submit">Виконано</button>
+                    </form>
+                    <form class="inline" th:action="@{/tasks/{id}/delete(id=${t.id})}" method="post">
+                        <button class="btn btn-small btn-danger" type="submit">Видалити</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</div>
+</body>
+</html>
