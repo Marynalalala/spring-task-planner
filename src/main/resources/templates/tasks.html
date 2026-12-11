@@ -35,11 +35,16 @@
         </tr>
         <tr th:each="t, stat : ${tasks}">
             <td th:text="${stat.count}"></td>
-            <td th:text="${t.title}" th:classappend="${t.done} ? 'done-title'"></td>
-            <td th:text="${t.dueDate != null} ? ${t.dueDate.format(formatter)} : '-'"></td>
+            <td th:text="${t.title ?: 'Без назви'}" th:classappend="${t.done} ? 'done-title'"></td>
+            <td th:text="${t.dueDate?.format(formatter)} ?: '-'"></td>
             <td>
-                <span class="badge" th:text="${t.priority.label}"
-                      th:classappend="${'prio-' + t.priority.name().toLowerCase()}"></span>
+                <span class="badge" th:switch="${t.priority.name()}"
+                      th:classappend="${'prio-' + t.priority.name().toLowerCase()}">
+                    <span th:case="'HIGH'">Високий</span>
+                    <span th:case="'MEDIUM'">Середній</span>
+                    <span th:case="'LOW'">Низький</span>
+                    <span th:case="*">Не визначено</span>
+                </span>
             </td>
             <td>
                 <span class="badge" th:text="${t.done} ? 'Виконана' : 'В роботі'"
@@ -58,6 +63,8 @@
             </td>
         </tr>
     </table>
+
+    <p th:if="${#lists.isEmpty(tasks)}">Задач поки немає. Натисни «+ Нова задача».</p>
 
 </div>
 </body>
